@@ -36,17 +36,6 @@ The `ApplicationId` is specifically an _opaque_ identifier. Even though there ar
 The keys and values under the `Parameters` property are specific to the Platform Client Secret Rotator. The value specified for `Endpoint` in this example is almost always the endpoint you want to use. However, if your account has external network access particularly restricted, and you have created a service link route to AWS Secrets Manager, supply the address of that route here instead. If that doesn't mean anything to you, use the provided value. The value specified for `FunctionName` must be unique in an account–region combination.
 
 ```yaml
-ExampleSecretRotatorInvokePermission:
-  Type: AWS::Lambda::Permission
-  Properties:
-    FunctionName: !GetAtt ExampleSecretRotator.Outputs.RotationLambdaARN
-    Action: lambda:InvokeFunction
-    Principal: !Sub secretsmanager.${AWS::URLSuffix}
-```
-
-Here, we allow AWS Secrets Manger to invoke the Lambda function (the rotator) produced by the application. The parameter `FunctionName` accepts a name _or_ an ARN, and the ARN is more convenient to use. The other two parameters function as they do in an `AWS::IAM::Role` or `AWS::IAM::Policy`.
-
-```yaml
 ExampleSecret:
   Type: AWS::SecretsManager::Secret
   Properties:
