@@ -48,7 +48,7 @@ ExampleSecret:
       PasswordLength: 64
       ExcludeCharacters: |-
         !"#$%&'()*,/:;<>?@[\]^`{|}~
-      KmsKeyId: !Ref EncryptionKey
+    KmsKeyId: !Ref EncryptionKey
 ```
 
 This is the actual AWS Secrets Manager secret in which the client credentials will be stored. The `GenerateSecretString` property is what makes it so that secrets can be created containing secret values, but without _putting_ that secret value into the template. In `SecretStringTemplate`, `<<client_id>>` should (of course) be replaced with the client ID of the client whose secret will be rotated. The other properties of `GenerateSecretString` should not be altered for customization purposes. The rotator will not work if the value of `GenerateStringKey` is anything other than "secret". The value of `PasswordLength` can be set to any value between 32 and 127, but 64 should be suitable for any reasonable purposes. The value of `ExcludeCharacters` is set to ensure that the generated secret is valid. This secret is encrypted with a KMS CMK.
