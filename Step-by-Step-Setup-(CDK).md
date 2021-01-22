@@ -38,7 +38,7 @@ export class AppStack extends cdk.Stack {
 Given this setup, the output of the ARN of the created rotation function is available:
 
 ```typescript
-samApp.getAtt('Outputs.RotationLambdaARN').toString()
+rotator.getAtt('Outputs.RotationLambdaARN').toString()
 ```
 
 …which can be used to connect the Function to a Secret and a Rotation Schedule.
