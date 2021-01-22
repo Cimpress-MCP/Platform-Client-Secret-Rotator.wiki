@@ -35,7 +35,7 @@ export class AppStack extends cdk.Stack {
 }
 ```
 
-The keys and values under the `location` key are required for all resources of type `AWS::Serverless::Application`. The `applicationId` is the identifier, and should not change. The `semanticVersion` can change, and you should make sure that you are using the most up-to-date version.
+The keys and values under the `location` key are required for all resources of type `CfnApplication`. The `applicationId` is the identifier, and should not change. The `semanticVersion` can change, and you should make sure that you are using the most up-to-date version.
 
 The `applicationId` is specifically an _opaque_ identifier. Even though there are a region ID and an account ID in there, they really do only identify the application. The resources which are produced run in your deployed account, in your deployed region, with your deployed permissions. If you would like to fork `Cimpress-MCP/Platform-Client-Secret-Rotator`, you are of course welcome to. But there's no reason to if you are only consuming it.
 
