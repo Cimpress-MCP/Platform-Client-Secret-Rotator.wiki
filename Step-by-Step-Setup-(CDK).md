@@ -35,6 +35,12 @@ export class AppStack extends cdk.Stack {
 }
 ```
 
+The keys and values under the `location` key are required for all resources of type `AWS::Serverless::Application`. The `applicationId` is the identifier, and should not change. The `semanticVersion` can change, and you should make sure that you are using the most up-to-date version.
+
+The `applicationId` is specifically an _opaque_ identifier. Even though there are a region ID and an account ID in there, they really do only identify the application. The resources which are produced run in your deployed account, in your deployed region, with your deployed permissions. If you would like to fork `Cimpress-MCP/Platform-Client-Secret-Rotator`, you are of course welcome to. But there's no reason to if you are only consuming it.
+
+The keys and values under the `parameters` property are specific to the Platform Client Secret Rotator. The value specified for `Endpoint` in this example is almost always the endpoint you want to use. However, if your account has external network access particularly restricted, and you have created a service link route to AWS Secrets Manager, supply the address of that route here instead. If that doesn't mean anything to you, use the provided value. The value specified for `FunctionName` must be unique in an account–region combination. Using the stack name helps to enforce that. The value for `KmsKeyArn` is only required if the secret is encrypted with a CMK. This is recommended.
+
 Given this setup, the output of the ARN of the created rotation function is available:
 
 ```typescript
