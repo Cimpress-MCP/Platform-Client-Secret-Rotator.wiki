@@ -26,8 +26,8 @@ export class AppStack extends cdk.Stack {
             semanticVersion: '1.1.4'
           },
           parameters: {
-            Endpoint: `https://secretsmanager.${this.region}.${this.urlSuffix}`
-            FunctionName: `${this.stackName}-client-credentials-secret-rotator`
+            Endpoint: `https://secretsmanager.${this.region}.${this.urlSuffix}`,
+            FunctionName: `${this.stackName}-client-credentials-secret-rotator`,
             KmsKeyArn: applicationKey.keyArn
           }
         });
