@@ -12,7 +12,6 @@ The construct through which to deploy the Platform Client Secret Rotator is [`Cf
 import * as cdk from '@aws-cdk/core';
 import * as kms from '@aws-sdk/kms';
 import * as sam from '@aws-cdk/aws-sam';
-import { RegionInfo } from '@aws-cdk/region-info';
 
 export class AppStack extends cdk.Stack {
     constructor(scope: cdk.Construct, id: string, props?: cdk.StackProps) {
