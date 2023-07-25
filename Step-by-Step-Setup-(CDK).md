@@ -23,7 +23,7 @@ export class AppStack extends cdk.Stack {
         const rotator = new sam.CfnApplication(this, 'appRotator', {
           location: {
             applicationId: 'arn:aws:serverlessrepo:us-east-1:820870426321:applications/platform-client-secret-rotator',
-            semanticVersion: '2.1.0'
+            semanticVersion: '2.1.1'
           },
           parameters: {
             Endpoint: `https://secretsmanager.${this.region}.${this.urlSuffix}`,
