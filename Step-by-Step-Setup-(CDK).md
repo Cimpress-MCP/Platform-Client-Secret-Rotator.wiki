@@ -49,11 +49,11 @@ Given this setup, the output of the ARN of the created rotation function is avai
 rotator.getAtt('Outputs.RotationLambdaARN').toString()
 ```
 
-…which can be used to connect the Function to a Secret and a Rotation Schedule.
-
-<!-- todo: Write the rest of that as code. -->
+…which can be used to connect the Function to a [Secret][] and a [Rotation Schedule][]. The official CDK documentation explains that far better than a GitHub wiki page ever could, so please consult the linked resources for more guidance.
 
 [`CfnApplication`]: https://docs.aws.amazon.com/cdk/api/latest/docs/@aws-cdk_aws-sam.CfnApplication.html
+[Secret]: https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_secretsmanager.Secret.html
+[Rotation Schedule]: https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_secretsmanager.RotationSchedule.html
 
 # Bootstrapping
 
